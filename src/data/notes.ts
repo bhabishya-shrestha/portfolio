@@ -13,6 +13,68 @@ export interface Note {
 
 export const notes: Note[] = [
   {
+    id: "msai-final-sora-audit",
+    title: "Auditing Generative Video Accountability: Sora and Viral Fake Leaks",
+    date: "Dec 7, 2026",
+    isoDate: "2026-12-07",
+    readTime: "10 min read",
+    abstract:
+      "My AI 380E final project values audit of OpenAI's Sora, using viral AI-generated fake GTA VI gameplay leaks to test provenance, post-shutdown accountability, and the limits of LLM self-audits.",
+    tags: ["MSAI Final", "AI Accountability", "Generative Video", "AI Ethics"],
+    takes: `
+### Why Fake Gameplay Leaks Break Accountability
+For my AI 380E final project, I designed an accountability audit around OpenAI's Sora after watching fake AI-generated GTA VI gameplay clips go viral across social media and pull viewers into confusion and phishing links. Watching people argue over whether a blurry clip was a real leak made me focus less on visual realism and more on who is actually on the hook when synthetic video misleads people at scale. Drawing on Mark Bovens (via Slota et al.), Shah, and Raji et al., accountability requires an actor to justify conduct to a forum with real consequences, maintain auditable design trails, and give affected people a working path to challenge errors.
+
+### Post-Shutdown Accountability and Adversarial Obfuscation
+Because OpenAI discontinued Sora's consumer app in April 2026 and its API in September 2026 while generated clips keep circulating online, an audit has to work after a tool shuts down. Using ChatGPT to draft a step-by-step audit protocol, it surfaced useful operational checks around C2PA credentials, file hashing, and tracking four separate evidentiary questions so file origin is never conflated with uploader identity or infringement. Where the protocol still fell short was adversarial deception: real hoax accounts film monitors with shaky phones, add fake HUD overlays, and repost across apps to strip provenance, while platforms and model vendors use Terms of Service and "many hands" handoffs to push blame downward onto users.
+
+### Auditing Sora With ChatGPT: Strengths and Blind Spots
+The exercise highlighted a clear contrast in how LLMs help with governance work. ChatGPT caught Sora's 2026 shutdown without prompting and structured clean verification tables, including testing false accusations against genuine gameplay. At the same time, having ChatGPT audit another OpenAI product exposed an institutional self-regulatory bias: the protocol assumed cooperative corporate handoffs, tidy internal owners, and neutral "shutdown evidence gaps" without questioning how vendor deletion policies can shield companies from scrutiny or centering harm to everyday viewers.
+    `,
+  },
+  {
+    id: "msai-agency",
+    title: "Agency, Symbiosis & Responsibility in Human-AI Systems",
+    date: "Dec 2, 2026",
+    isoDate: "2026-12-02",
+    readTime: "7 min read",
+    abstract:
+      "Notes from Week 14 of AI 380E on Fleischmann's bioagency and cyberagency spectrum, Johnson & Verdicchio's triadic agency model, and Neff & Nagy's symbiotic agency.",
+    tags: ["MSAI Readings", "AI Agency", "Responsibility", "HCI"],
+    externalLink: "https://doi.org/10.1007/s00146-017-0781-9",
+    takes: `
+### Causal Agency vs. Intentional Responsibility
+In Week 14, Johnson & Verdicchio use the Volkswagen emissions defeat device case to separate causal agency from intentional agency. Their triadic agency model pairs a commissioning user, a designer, and an artifact: the software clearly has causal efficacy because it changes real-world outcomes, but only humans hold mental states, intent, and moral or legal responsibility. Even if an AI system writes or tunes the downstream code itself, tracing the chain of triads still points back to the humans who delegated broad goals without setting hard boundaries.
+
+### Symbiotic Agency and Invisible AI
+Fleischmann frames bioagency and cyberagency as converging spectra rather than a yes-or-no switch, asking what humans and computers accomplish together. Neff & Nagy build on this with **symbiotic agency**, distinguishing commensalistic, mutualistic, and parasitic relationships where tools quietly reshape habits and choices. That tension stood out in Gina Neff's Oxford survey from lecture, where only a quarter of respondents realized they were already using AI in everyday tools. When people cannot tell an algorithm is steering their feed or scoring a video interview, mutualistic agency slips quickly toward parasitic control.
+
+### The Engineering Takeaway
+When an AI system erodes someone's agency, it is usually another human's intentional agency amplified at scale through software. Building reliable agentic tools raises the bar for the engineers and operators commissioning them: we need explicit guardrails, transparent boundaries, and ongoing monitoring instead of blaming the model when something breaks.
+    `,
+  },
+  {
+    id: "msai-power",
+    title: "Who Shifts Power? Enchanted Determinism and the Margins of AI Ethics",
+    date: "Nov 23, 2026",
+    isoDate: "2026-11-23",
+    readTime: "7 min read",
+    abstract:
+      "Notes from Week 13 of AI 380E on Kalluri's power-shift framing, Campolo & Crawford's enchanted determinism, and Birhane et al.'s review of 526 FAccT and AIES papers.",
+    tags: ["MSAI Readings", "AI Power", "AI Ethics", "Critical AI"],
+    externalLink: "https://doi.org/10.1038/d41586-020-02003-2",
+    takes: `
+### Ask How It Shifts Power, Not Just If It Is Fair
+Pratyusha Kalluri argues that asking whether an AI system is "fair" or "for good" lets almost anything pass, because those labels are broad enough for companies to define on their own terms. The sharper question is **how the system shifts power**. In the hands of exploitative companies or unchecked surveillance, a more accurate computer vision model does not reduce harm; it concentrates leverage over the people being classified.
+
+### Enchanted Determinism
+Campolo & Crawford coin **enchanted determinism** for the weird double framing around deep learning: models get pitched as both quasi-magical (outside ordinary scientific explanation) and superhumanly deterministic at reading identity, emotion, or risk. That framing creates power without responsibility. Narrow benchmark accuracy hides correlation-over-causality flaws (like imperceptible adversarial perturbations flipping predictions) while placing systems outside normal public contestation.
+
+### Abstract Metrics vs. Lived Harm
+Birhane et al. backed this critique up empirically by annotating 526 papers across FAccT and AIES (2018 to 2021). Too much AI ethics work still treats fairness as an abstract math tweak while staying silent on concrete harms and affected communities, compounded by heavy corporate funding across major AI conferences. Fixing benchmarks without changing who gets to question or refuse a system leaves the underlying power dynamics untouched.
+    `,
+  },
+  {
     id: "msai-transparency",
     title: "AI Transparency & Social Explanations: Beyond the Black Box",
     date: "Nov 11, 2026",
