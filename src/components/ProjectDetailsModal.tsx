@@ -22,6 +22,7 @@ import QoltBotExperience from "./projects/QoltBotExperience";
 import AuraFinanceExperience from "./projects/AuraFinanceExperience";
 import MotherboardInspectorExperience from "./projects/MotherboardInspectorExperience";
 import HiddenGemsExperience from "./projects/HiddenGemsExperience";
+import HomelabExperience from "./projects/HomelabExperience";
 
 // Tech Stack URL Mapping
 const TECH_STACK_URLS: Record<string, string> = {
@@ -60,6 +61,13 @@ const TECH_STACK_URLS: Record<string, string> = {
   "Google Cloud": "https://cloud.google.com",
   "Gemini API": "https://ai.google.dev",
   "Dexie.js": "https://dexie.org",
+  MCP: "https://modelcontextprotocol.io",
+  Tailscale: "https://tailscale.com",
+  Caddy: "https://caddyserver.com",
+  Redis: "https://redis.io",
+  CrowdSec: "https://www.crowdsec.net",
+  Linux: "https://ubuntu.com/server",
+  Ollama: "https://ollama.com",
 };
 
 interface ProjectDetailsModalProps {
@@ -270,6 +278,11 @@ function ProjectModalContent({
 
                 {/* Custom Interactive Experience for Hidden Gems */}
                 {project.id === "hidden-gems" && <HiddenGemsExperience />}
+
+                {/* Custom Interactive Experience for Homelab Control Plane */}
+                {project.id === "homelab-control-plane" && (
+                  <HomelabExperience />
+                )}
 
                 {/* Interactive Gallery */}
                 {project.media.gallery.length > 0 && (

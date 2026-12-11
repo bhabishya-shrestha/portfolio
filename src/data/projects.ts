@@ -30,6 +30,64 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "homelab-control-plane",
+    title: "Self-Hosted Homelab & Agentic MCP Control Plane",
+    tagline: "Zero-Trust Private Infrastructure and Multi-Agent Orchestration",
+    role: "Systems Architect & SRE",
+    description: [
+      "Engineered a single-node Ubuntu Server homelab running 40+ containerized workloads behind Tailscale, Caddy TLS, a custom device approval gate, and CrowdSec/Falco monitoring.",
+      "Built a multi-agent MCP control plane with read-only sandboxes, per-task model routing, on-demand local GPU wake inference, and a secret-gated persistent Markdown memory vault.",
+    ],
+    useCase:
+      "I wanted full ownership over personal data, finances, media, and telemetry while still having AI coding and ops assistants I could reach from both my laptop and phone. Handing autonomous agents raw shell access or an exposed Docker socket was too risky, and isolated chat sessions kept losing architectural context across devices.",
+    about:
+      "What started as a personal media and backup server evolved into a zero-trust infrastructure stack and agentic control plane. All private dashboards and MCP endpoints stay off the public internet behind Tailscale and Caddy with a custom per-device approval gate.\n\nInstead of giving agents unrestricted write privileges, tasks route through a read-only Model Context Protocol (MCP) broker with isolated workspace snapshots, a persistent Markdown memory vault with deterministic secret-pattern quarantine, and run ratings that tune model-tier routing over time.",
+    technicalSections: [
+      {
+        title: "Multi-Agent MCP Control Plane & Model Routing",
+        content:
+          "Terminal, editor, and mobile clients connect to a unified MCP delegation layer that routes jobs across Quick, Balanced, and Local GPU tiers. Every run executes inside a read-only boundary, streams status to a private activity board, and records operator ratings to guide monthly model-routing adjustments.",
+      },
+      {
+        title: "Persistent Memory Vault & Secret-Gated Consolidation",
+        content:
+          "A Basic Memory MCP server indexes architecture decisions, service specs, and runbooks in plain Markdown so sessions stay grounded across tools. A weekly scheduled pass proposes one concise fact per inbox note, checks frontmatter and checksums, and quarantines anything matching token or secret patterns for human review.",
+      },
+      {
+        title: "Zero-Trust Edge & Read-Only Sandboxing",
+        content:
+          "Caddy terminates internal TLS behind Tailscale and delegates authorization checks to a dedicated per-device approval gate before forwarding traffic. Runtime telemetry comes from a filtered read-only Docker metrics broker, while CrowdSec and Falco monitor edge traffic and container syscalls.",
+      },
+      {
+        title: "On-Demand Local GPU & Hybrid Compute",
+        content:
+          "To keep API spend predictable and run private refactors locally, the router sends Wake-on-LAN across the mesh to wake a secondary GPU workstation running Ollama when needed, waits for health checks, runs the pass inside a shared coding session, and lets the machine sleep again when idle.",
+      },
+      {
+        title: "Observability, Personal Analytics & Disaster Recovery",
+        content:
+          "Alongside the AI plane, the host runs PostgreSQL and Redis-backed personal finance tracking, automated analytics and rebalancing scripts, private photo/media pipelines, and console telemetry/save backups. Netdata, Uptime Kuma, Scrutiny, ntfy alerts, and tested disaster recovery drills keep everything verifiable.",
+      },
+    ],
+    techStack: [
+      "Docker",
+      "MCP",
+      "Tailscale",
+      "Caddy",
+      "Python",
+      "PostgreSQL",
+      "Redis",
+      "CrowdSec",
+      "Linux",
+      "Ollama",
+    ],
+    links: {},
+    media: {
+      heroImage: "/assets/homelab-control-plane/hero.svg",
+      gallery: [],
+    },
+  },
+  {
     id: "qoltbot",
     title: "Breast Cancer Research RAG Chatbot",
     tagline: "Democratizing Access to Medical Research",
