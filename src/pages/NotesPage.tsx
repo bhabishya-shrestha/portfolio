@@ -1,6 +1,7 @@
 import { useState } from "react";
 import JournalLayout from "../components/JournalLayout";
 import JournalGrid from "../components/JournalGrid";
+import PapersArchive from "../components/journal/PapersArchive";
 import { notes } from "../data/notes";
 import { books, games } from "../data/personal";
 
@@ -36,13 +37,17 @@ export default function NotesPage() {
   };
 
   return (
-    <JournalLayout
-      activeTab={activeTab}
-      onTabChange={setActiveTab}
-      sortOrder={sortOrder}
-      onSortChange={toggleSort}
-    >
-      <JournalGrid items={getFilteredItems()} />
-    </JournalLayout>
+      <JournalLayout
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        sortOrder={sortOrder}
+        onSortChange={toggleSort}
+      >
+        {activeTab === "engineering" ? (
+          <PapersArchive notes={notes} sortOrder={sortOrder} />
+        ) : (
+          <JournalGrid items={getFilteredItems()} />
+        )}
+      </JournalLayout>
   );
 }
