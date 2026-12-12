@@ -3,9 +3,12 @@ import { Github, Linkedin, Mail, FileText } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
 
+const SECTION_IDS = ["about", "experience", "projects", "leadership", "skills"];
+
 export default function LeftPanel() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [activeSection, setActiveSection] = React.useState("about");
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLButtonElement>,
@@ -21,12 +24,38 @@ export default function LeftPanel() {
     if (location.pathname !== "/") {
       navigate("/", { state: { scrollTo: id } });
     } else {
+      setActiveSection(id);
       const element = document.getElementById(id);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
       }
     }
   };
+
+  // Track active section on scroll when on the home page
+  React.useEffect(() => {
+    if (location.pathname !== "/") return;
+
+    const elements = SECTION_IDS.map((id) =>
+      document.getElementById(id),
+    ).filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   // Handle scroll on mount if coming from another page
   React.useEffect(() => {
@@ -73,7 +102,7 @@ export default function LeftPanel() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mt-3 text-lg font-medium tracking-tight text-[rgb(var(--text-primary))] sm:text-xl"
         >
-          Engineer
+          Site Reliability &amp; AI Engineer
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, x: -20 }}
@@ -81,41 +110,71 @@ export default function LeftPanel() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-4 max-w-xs leading-normal text-[rgb(var(--text-secondary))]"
         >
-          I build things for the web and mobile, and I like finding out why they
-          break.
+          I build reliable systems and agentic tools, and I like finding out why
+          they break.
         </motion.p>
 
+        <motion.ul
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="mt-5 space-y-1.5 text-xs text-[rgb(var(--text-secondary))]"
+          aria-label="Current focus"
+        >
+          <li>SRE &amp; GenAI Lead at Visa</li>
+          <li>MS in AI at UT Austin</li>
+          <li>
+            <button
+              type="button"
+              onClick={(e) => handleNavClick(e, "projects")}
+              className="text-left transition-colors hover:text-[rgb(var(--accent))]"
+            >
+              Building: Homelab &amp; MCP Control Plane
+            </button>
+          </li>
+        </motion.ul>
+
         <nav className="nav hidden lg:block" aria-label="In-page jump links">
-          <ul className="mt-16 w-max">
-            {navItems.map((item, index) => (
-              <motion.li
-                key={item.id}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-              >
-                <button
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  className={`group flex items-center py-3 active ${
-                    (location.pathname === "/notes" && item.id === "notes") ||
-                    (location.pathname === "/" && item.id !== "notes")
-                      ? "text-[rgb(var(--text-primary))]"
-                      : ""
-                  }`}
+          <ul className="mt-10 w-max">
+            {navItems.map((item, index) => {
+              const isActive =
+                (location.pathname === "/notes" && item.id === "notes") ||
+                (location.pathname === "/" && activeSection === item.id);
+
+              return (
+                <motion.li
+                  key={item.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
                 >
-                  <span
-                    className={`nav-indicator mr-4 h-px w-8 bg-[rgb(var(--text-secondary))] transition-all group-hover:w-16 group-hover:bg-[rgb(var(--text-primary))] group-focus-visible:w-16 group-focus-visible:bg-[rgb(var(--text-primary))] motion-reduce:transition-none ${
-                      location.pathname === "/notes" && item.id === "notes"
-                        ? "w-16 bg-[rgb(var(--text-primary))]"
-                        : ""
+                  <button
+                    onClick={(e) => handleNavClick(e, item.id)}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`group flex items-center py-3 ${
+                      isActive ? "text-[rgb(var(--text-primary))]" : ""
                     }`}
-                  ></span>
-                  <span className="nav-text text-xs font-bold uppercase tracking-widest text-[rgb(var(--text-secondary))] group-hover:text-[rgb(var(--text-primary))] group-focus-visible:text-[rgb(var(--text-primary))]">
-                    {item.name}
-                  </span>
-                </button>
-              </motion.li>
-            ))}
+                  >
+                    <span
+                      className={`nav-indicator mr-4 h-px transition-all group-hover:w-16 group-hover:bg-[rgb(var(--text-primary))] group-focus-visible:w-16 group-focus-visible:bg-[rgb(var(--text-primary))] motion-reduce:transition-none ${
+                        isActive
+                          ? "w-16 bg-[rgb(var(--text-primary))]"
+                          : "w-8 bg-[rgb(var(--text-secondary))]"
+                      }`}
+                    ></span>
+                    <span
+                      className={`nav-text text-xs font-bold uppercase tracking-widest transition-colors group-hover:text-[rgb(var(--text-primary))] group-focus-visible:text-[rgb(var(--text-primary))] ${
+                        isActive
+                          ? "text-[rgb(var(--text-primary))]"
+                          : "text-[rgb(var(--text-secondary))]"
+                      }`}
+                    >
+                      {item.name}
+                    </span>
+                  </button>
+                </motion.li>
+              );
+            })}
           </ul>
         </nav>
 
