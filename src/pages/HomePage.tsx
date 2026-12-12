@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import LeftPanel from "../components/LeftPanel";
 import RightPanel from "../components/RightPanel";
 import Section from "../components/Section";
@@ -6,14 +8,17 @@ import ExperienceTimeline from "../components/ExperienceTimeline";
 import ProjectCard from "../components/ProjectCard";
 import ProjectDetailsModal from "../components/ProjectDetailsModal";
 import ExperienceCard from "../components/ExperienceCard";
+import ArticleModal from "../components/ArticleModal";
 import { projects, type Project } from "../data/projects";
 import { skillGroups } from "../data/skills";
 import { leadership } from "../data/leadership";
+import { notes, type Note } from "../data/notes";
 
 import Layout from "../components/Layout";
 
 export default function HomePage() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
   return (
     <Layout>
@@ -241,6 +246,40 @@ export default function HomePage() {
           </div>
         </Section>
 
+        <Section id="writing" title="Recent Writing">
+          <div className="space-y-4">
+            {notes.slice(0, 3).map((note) => (
+              <button
+                key={note.id}
+                type="button"
+                onClick={() => setSelectedNote(note)}
+                className="group block w-full rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--bg-secondary))]/30 p-5 text-left transition-all hover:border-[rgb(var(--accent))]/50 hover:bg-[rgb(var(--bg-secondary))]/60"
+              >
+                <div className="flex items-center justify-between gap-4 text-xs text-[rgb(var(--text-secondary))]">
+                  <span>
+                    {note.date} · {note.readTime}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[rgb(var(--accent))]" />
+                </div>
+                <h3 className="mt-2 font-medium text-[rgb(var(--text-primary))] group-hover:text-[rgb(var(--accent))] transition-colors">
+                  {note.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[rgb(var(--text-secondary))] line-clamp-2">
+                  {note.abstract}
+                </p>
+              </button>
+            ))}
+
+            <Link
+              to="/notes"
+              className="group inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-[rgb(var(--text-primary))] hover:text-[rgb(var(--accent))] transition-colors"
+            >
+              <span>View all notes &amp; interests</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </Section>
+
         <footer className="max-w-md pb-16 text-sm text-[rgb(var(--text-secondary))] sm:pb-0">
           <p>
             Designed in{" "}
@@ -271,6 +310,11 @@ export default function HomePage() {
       <ProjectDetailsModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <ArticleModal
+        note={selectedNote}
+        onClose={() => setSelectedNote(null)}
       />
     </Layout>
   );
