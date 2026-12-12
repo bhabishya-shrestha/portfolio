@@ -2,6 +2,7 @@ import { useState } from "react";
 import JournalLayout from "../components/JournalLayout";
 import JournalGrid from "../components/JournalGrid";
 import PapersArchive from "../components/journal/PapersArchive";
+import LibraryShelf from "../components/journal/LibraryShelf";
 import { notes } from "../data/notes";
 import { books, games } from "../data/personal";
 
@@ -45,6 +46,8 @@ export default function NotesPage() {
       >
         {activeTab === "engineering" ? (
           <PapersArchive notes={notes} sortOrder={sortOrder} />
+        ) : activeTab === "library" ? (
+          <LibraryShelf books={books} sortOrder={sortOrder} />
         ) : (
           <JournalGrid items={getFilteredItems()} />
         )}
