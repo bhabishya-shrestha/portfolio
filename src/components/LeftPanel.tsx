@@ -73,7 +73,7 @@ export default function LeftPanel() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mt-3 text-lg font-medium tracking-tight text-[rgb(var(--text-primary))] sm:text-xl"
         >
-          Engineer
+          Site Reliability &amp; AI Engineer
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, x: -20 }}
@@ -81,8 +81,8 @@ export default function LeftPanel() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mt-4 max-w-xs leading-normal text-[rgb(var(--text-secondary))]"
         >
-          I build things for the web and mobile, and I like finding out why they
-          break.
+          I build reliable systems and agentic tools, and I like finding out why
+          they break.
         </motion.p>
 
         <nav className="nav hidden lg:block" aria-label="In-page jump links">

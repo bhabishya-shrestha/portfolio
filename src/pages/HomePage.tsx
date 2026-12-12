@@ -56,6 +56,9 @@ export default function HomePage() {
                         • Expected May 2028
                       </span>
                     </li>
+                    <li className="text-xs text-[rgb(var(--text-secondary))]">
+                      Completed: Ethics in AI (AI 380E)
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -132,6 +135,11 @@ export default function HomePage() {
                         UX Accessibility
                       </span>
                     </a>
+                    <span className="relative z-20 inline-flex items-center gap-1 text-xs font-medium text-[rgb(var(--text-primary))]">
+                      <span className="border-b border-[rgb(var(--border))] pb-0.5">
+                        Agile Foundations (AFC-AICI)
+                      </span>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -162,9 +170,9 @@ export default function HomePage() {
             <strong>Hidden Gems</strong>, a startup.
           </p>
           <p className="mb-4 text-[rgb(var(--text-secondary))] leading-relaxed">
-            Off the clock I'm usually gaming, reading, or skating. I'll happily
-            learn something from anyone, and I'm trying to be a slightly better
-            person than I was yesterday.
+            Off the clock I'm usually tinkering with my homelab, gaming,
+            reading, or skating. I'll happily learn something from anyone, and
+            I'm trying to be a slightly better person than I was yesterday.
           </p>
         </Section>
 
